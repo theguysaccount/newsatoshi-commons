@@ -304,8 +304,8 @@ jobs:
                   '<code class="k">54</code> zero-auth MCP tools',
               ),
               "html/story/story.js": (
-                  "and founders kept 0% of the 21M max coins.",
-                  "and founders received no premine. After eight halvings, the block subsidy stays at 0.1953125 LOVE per block.",
+                  "4. Zero extra electricity & 0% insider premine: Bitcoin miners can protect Newsatoshi at the exact same time they mine Bitcoin (AuxPoW merge-mining) using zero extra watts, and founders kept 0% of the 21M max coins.",
+                  "4. Mining and new coins: Bitcoin miners can submit the same SHA-256 work to both networks through AuxPoW. Newsatoshi launched without a founder premine. The reward starts at 50 LOVE per block, halves eight times and then stays at 0.1953125 LOVE per block.",
               ),
           }
           with TemporaryDirectory() as root:
@@ -326,7 +326,7 @@ jobs:
                   fixed = original.replace(before, after, 1)
                   expected[path] = fixed
                   diff.extend(unified_diff(original.splitlines(True), fixed.splitlines(True),
-                                           fromfile="a/" + path, tofile="b/" + path, n=1))
+                                           fromfile="a/" + path, tofile="b/" + path, n=0))
               patch = "".join(diff)
               if patch:
                   run(["patch", "--batch", "--fuzz=0", "-p1"], cwd=root, input=patch, text=True, check=True)
