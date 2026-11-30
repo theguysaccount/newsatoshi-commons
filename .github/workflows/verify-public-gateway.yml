@@ -118,6 +118,8 @@ jobs:
               except Exception as err:
                   check(False, f"{path} {err}")
 
+          published_js_paths = ["app.88b1a294e2c8.js", "app.c8c202a97497.js", "app.cb4b94658f26.js", "app.dbe737bab6f0.js", "legacy.ca5f8e79e336.js", "wallet.1fe1e407dc0b.js", "wallet.a1b4e2c97723.js", "home.js", "setup-tools.js", "connect/connect.js", "build/build.js", "economy/economy.js", "interop/interop.js", "order/order.js", "story/story.js", "sdk/newsatoshi-402.mjs"]
+          scripts.update(ORIGIN + "/" + path for path in published_js_paths)
           for url in sorted(scripts):
               try:
                   status, _, body = read(url)
@@ -126,7 +128,7 @@ jobs:
                   check(status == 200 and result.returncode == 0, f"JavaScript validation: {url}")
               except Exception as err:
                   check(False, f"{url} {err}")
-          print(f"Checked syntax of {len(scripts)} referenced script URLs.")
+          print(f"Checked syntax of {len({urlsplit(src).path for src in scripts})} distinct JavaScript files ({len(scripts)} URLs).")
 
           def link_status(url):
               try:
@@ -284,3 +286,52 @@ jobs:
               print("FAIL:", issue, flush=True)
           print(f"Browser review completed with {len(issues)} issues.")
           raise SystemExit(1 if issues else 0)
+      - name: Verify two source-copy corrections against published assets
+        if: ${{ !cancelled() }}
+        shell: python
+        run: |
+          from difflib import unified_diff
+          from pathlib import Path
+          from subprocess import run
+          from tempfile import TemporaryDirectory
+          from urllib.request import urlopen
+
+          # Generate only the corrections still present in the reviewed v10 working copy.
+          # Offsets may differ between releases. Each replacement must match exactly once.
+          edits = {
+              "html/press/index.html": (
+                  '<code class="k">40</code> zero-auth MCP tools',
+                  '<code class="k">54</code> zero-auth MCP tools',
+              ),
+              "html/story/story.js": (
+                  "and founders kept 0% of the 21M max coins.",
+                  "and founders received no premine. After eight halvings, the block subsidy stays at 0.1953125 LOVE per block.",
+              ),
+          }
+          with TemporaryDirectory() as root:
+              diff = []
+              expected = {}
+              for path, (before, after) in edits.items():
+                  public_path = path.removeprefix("html/").removesuffix("index.html")
+                  with urlopen("https://newsatoshi.org/" + public_path, timeout=25) as response:
+                      original = response.read().decode("utf-8")
+                  target = Path(root, path)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_text(original)
+                  if before not in original and after in original:
+                      expected[path] = original
+                      continue
+                  if original.count(before) != 1:
+                      raise ValueError("Source wording needs review: " + path)
+                  fixed = original.replace(before, after, 1)
+                  expected[path] = fixed
+                  diff.extend(unified_diff(original.splitlines(True), fixed.splitlines(True),
+                                           fromfile="a/" + path, tofile="b/" + path, n=1))
+              patch = "".join(diff)
+              if patch:
+                  run(["patch", "--batch", "--fuzz=0", "-p1"], cwd=root, input=patch, text=True, check=True)
+              for path, fixed in expected.items():
+                  assert Path(root, path).read_text() == fixed, path
+              print("BEGIN_PUBLIC_COPY_DIFF", flush=True)
+              print(patch, end="", flush=True)
+              print("END_PUBLIC_COPY_DIFF", flush=True)
