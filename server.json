@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "org.newsatoshi.commons/newsatoshi-commons",
   "title": "Newsatoshi Commons — Universal Interop, Stablecoin/L2 Factory, Good-Deed Vault & Private x402 MCP",
-  "description": "54 zero-auth tools: RFC-0030 Cyber-Economy SLAs, ERC-7683, 11-rail HTLCs, ISO 20022, Factory, Good Deeds & PayWords.",
+  "description": "54 zero-auth tools: 0%-fee Base USDC PayWords ($0.0077/1k calls), EVM audits, swaps & SLAs.",
   "version": "0.38.0",
   "websiteUrl": "https://commons.newsatoshi.org",
   "repository": {
