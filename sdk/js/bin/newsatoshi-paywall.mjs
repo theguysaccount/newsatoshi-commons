@@ -358,7 +358,7 @@ export function createPaywallServer(options) {
     if (pathname === "/_paywall/status") {
       return sendJson(res, 200, {
         ok: true,
-        proxy: "newsatoshi-paywall/0.36.0",
+        proxy: "newsatoshi-paywall/0.38.0",
         upstream: upstreamUrl.origin,
         chain: chain.slug,
         caip2: chain.caip2,
@@ -553,7 +553,7 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve
 if (isMain) {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help || !opts.upstream || !opts.payTo) {
-    console.log(`newsatoshi-paywall v0.36.0 — 10-Second Zero-Code HTTP 402 PayWords Reverse Proxy
+    console.log(`newsatoshi-paywall v0.38.0 — 10-Second Zero-Code HTTP 402 PayWords Reverse Proxy
 
 Usage:
   newsatoshi-paywall --upstream <URL> --pay-to <0xEVM_ADDRESS> [options]

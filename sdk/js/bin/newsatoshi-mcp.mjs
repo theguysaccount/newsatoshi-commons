@@ -52,7 +52,7 @@ function parseFlag(args, flag, fallback = undefined) {
 }
 
 function printHelp() {
-  console.log(`newsatoshi-mcp v0.37.0 — Zero-API-Key Universal Interop & MCP Bridge (52 Tools) + O(1) PayWords CLI
+  console.log(`newsatoshi-mcp v0.38.0 — Zero-API-Key Universal Interop & MCP Bridge (54 Tools) + O(1) PayWords CLI
 
 STDIO MCP BRIDGE (default when invoked with no subcommand):
   npx -y github:theguysaccount/newsatoshi-commons
@@ -109,7 +109,7 @@ export async function forwardJsonRpcLine(line, mcpUrl = MCP_URL, fetchImpl = fet
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
-        "User-Agent": "newsatoshi-mcp-stdio/0.35.0",
+        "User-Agent": "newsatoshi-mcp-stdio/0.38.0",
       },
       body: trimmed,
     });

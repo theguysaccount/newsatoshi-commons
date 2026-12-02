@@ -12,9 +12,9 @@
     }
   },
   "bin": {
-    "newsatoshi-mcp": "./bin/newsatoshi-mcp.mjs",
-    "newsatoshi-402": "./bin/newsatoshi-mcp.mjs",
-    "newsatoshi-paywall": "./bin/newsatoshi-paywall.mjs"
+    "newsatoshi-mcp": "bin/newsatoshi-mcp.mjs",
+    "newsatoshi-402": "bin/newsatoshi-mcp.mjs",
+    "newsatoshi-paywall": "bin/newsatoshi-paywall.mjs"
   },
   "scripts": {
     "test": "node --test test_newsatoshi_402.mjs test_newsatoshi_paywall.mjs"
@@ -35,7 +35,7 @@
   "homepage": "https://commons.newsatoshi.org/developers",
   "repository": {
     "type": "git",
-    "url": "https://github.com/theguysaccount/newsatoshi-commons.git",
+    "url": "git+https://github.com/theguysaccount/newsatoshi-commons.git",
     "directory": "sdk/js"
   },
   "engines": {
