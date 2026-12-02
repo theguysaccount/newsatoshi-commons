@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 /**
- * newsatoshi-mcp v0.35.0 — Zero-Dependency Stdio MCP Bridge (46 Tools) & Multi-Chain Crypto/402 CLI
+ * newsatoshi-mcp v0.38.0 — Zero-Dependency MIT-Licensed Stdio MCP Bridge (54 Tools) & Multi-Chain Crypto/402 CLI
  *
  * Usage:
  *   npx -y github:theguysaccount/newsatoshi-commons
  *     Starts a stdio JSON-RPC 2.0 MCP bridge forwarding to https://commons.newsatoshi.org/mcp
- *     (all 46 zero-auth tools: Base/Optimism/Arbitrum O(1) PayWords, 4-chain SHA-256 HTLC swaps,
+ *     (all 54 zero-auth tools: Base/Optimism/Arbitrum O(1) PayWords, 4-chain SHA-256 HTLC swaps,
  *      Universal Payment URIs, Reserve-Price RFQ, Paid Agent Micro-APIs, EVM security audits,
  *      Bitcoin mempool oracle, BOLT-11 decoder, Base Uniswap V3 quoter, and Newsatoshi L1).
  *

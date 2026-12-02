@@ -718,7 +718,7 @@ pub fn render_public_page(slug: &str, base_url: &str, wants_md: bool) -> Option<
             if wants_md {
                 let md = format!(
                     "# About Newsatoshi Commons\n\n\
-                     Newsatoshi Commons (`{base_url}`) is a source-available (`PolyForm-Noncommercial-1.0.0`) public verification gateway and protocol toolkit built for the **Newsatoshi (`LOVE`)** post-quantum Layer-1 network (non-commercial use, auditing & research permitted; commercial use requires a separate commercial license).\n\n\
+                     Newsatoshi Commons (`{base_url}`) uses a split license: the client SDKs (`sdk/js`, `sdk/python`), HTTP 402 PayWords reverse proxy (`newsatoshi-paywall`), examples, skills, wire spec, and commercial usage of deployed immutable contracts are **MIT-licensed** (commercial use permitted); core hosted gateway infrastructure is source-available (`PolyForm-Noncommercial-1.0.0`, see `COMMERCIAL_LICENSE.md`).\n\n\
                      ## Architecture & Design Principles\n\
                      - **Zero Custody & Zero Server Keys:** Production runs in strict `--verify-only` mode with zero private signing keys on server hardware.\n\
                      - **Post-Quantum Cryptography End-to-End:** Uses NIST FIPS 205 SLH-DSA, stateful XMSS Merkle-Lamport trees, pure-SHA-256 PayWord hash-chains, and Winterfell 0.13 transparent STARK proofs with zero trusted setup.\n\
@@ -733,7 +733,7 @@ pub fn render_public_page(slug: &str, base_url: &str, wants_md: bool) -> Option<
                     "About Newsatoshi Commons",
                     "Mission, zero-custody verify-only architecture, post-quantum cryptography, and open-source transparency of Newsatoshi Commons.",
                     "<h1>About Newsatoshi Commons</h1>\n\
-                     <p>Newsatoshi Commons is a source-available (<code>PolyForm-Noncommercial-1.0.0</code>) cryptographic verification gateway and developer toolkit built for the <strong>Newsatoshi (<code>LOVE</code>)</strong> post-quantum Layer-1 cryptocurrency. Non-commercial auditing, verification, and research are freely permitted; commercial use requires a separate license (see <code>COMMERCIAL_LICENSE.md</code>).</p>\n\
+                     <p>Newsatoshi Commons uses a split license: the client SDKs (<code>sdk/js</code>, <code>sdk/python</code>), <code>newsatoshi-paywall</code> HTTP 402 reverse proxy, starter templates, wire spec, and commercial usage of deployed immutable contracts are <strong>MIT-licensed</strong> (commercial use freely permitted); core hosted gateway infrastructure is source-available (<code>PolyForm-Noncommercial-1.0.0</code>, see <code>COMMERCIAL_LICENSE.md</code>).</p>\n\
                      <h2>Zero-Custody, Verify-Only Architecture</h2>\n\
                      <p>The live public deployment at <code>commons.newsatoshi.org</code> runs in strict <code>--verify-only</code> mode and holds zero private signing keys on server disks or memory. All land deed attestations and physical energy telemetry packets are signed offline using NIST FIPS 205 SLH-DSA or stateful XMSS keys and verified cryptographically alongside Winterfell 0.13 transparent STARK proofs.</p>\n\
                      <h2>Verifiable Open Source</h2>\n\

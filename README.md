@@ -5,7 +5,8 @@
 [![MCP](https://img.shields.io/badge/MCP-54%20Zero--Auth%20Tools-38bdf8)](https://commons.newsatoshi.org/mcp)
 [![Glama MCP](https://glama.ai/mcp/connectors/org.newsatoshi.commons/newsatoshi-commons/badges/score.svg)](https://glama.ai/mcp/connectors/org.newsatoshi.commons/newsatoshi-commons)
 [![PayWords](https://img.shields.io/badge/PayWords-Base%20%C2%B7%20Optimism%20%C2%B7%20Arbitrum%20(0%25%20Fee)-f59e0b)](https://newsatoshi.org/paywords/)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-amber)](LICENSE)
+[![SDK & Paywall License: MIT](https://img.shields.io/badge/SDKs%20%26%20Paywall-MIT%20(Commercial%20OK)-10b981)](sdk/LICENSE-MIT)
+[![Core Gateway: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Core%20Gateway-PolyForm%20Noncommercial%201.0.0-amber)](LICENSE)
 
 **Zero-custody, zero-protocol-fee cross-chain interoperability, branded stablecoin & sovereign STARK L2 infrastructure, Proof-of-Order good-deed mining, and `O(1)` PayWords rails for autonomous AI agents, regulated banks, Bitcoin merge-miners, and post-quantum Newsatoshi (`LOVE`) Mainnet v2.**
 
@@ -18,7 +19,7 @@
 - **Wire Protocol Spec (`x402#4494`):** [docs/X402-BATCH-SETTLEMENT-PAYWORDS-SPEC.md](docs/X402-BATCH-SETTLEMENT-PAYWORDS-SPEC.md)
 - **External Security Audit Scope & Reproduction Brief:** [docs/EXTERNAL_AUDIT_BRIEF.md](docs/EXTERNAL_AUDIT_BRIEF.md)
 - **Layer-1 Consensus Repo (`v1.2.5`):** [theguysaccount/newsatoshi-rfc0021](https://github.com/theguysaccount/newsatoshi-rfc0021) (Pure FIPS SHA-2/384 Winterfell STARKs + FIPS 205 SLH-DSA + `9,349`-line Lean 4.36.0 zero-sorry AIR proof)
-- **License:** [PolyForm Noncommercial License 1.0.0](LICENSE) (free for noncommercial use, auditing & research; see [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) for commercial partner licensing)
+- **License (Split):** **Client SDKs (`sdk/js/`, `sdk/python/`), HTTP 402 Paywall Proxy (`newsatoshi-paywall`), starter templates (`examples/`), AI agent skills (`skills/`), wire spec, and commercial usage of deployed immutable contracts are [MIT Licensed](sdk/LICENSE-MIT)** (free for commercial & noncommercial use). Core hosted gateway/L2/stablecoin server code (`src/`, `zkvm/`, `formal/`) is [PolyForm Noncommercial 1.0.0](LICENSE) (see [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)).
 
 ---
 

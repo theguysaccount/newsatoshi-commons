@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: MIT
 /**
- * @newsatoshi/402 — Zero-Dependency Post-Quantum HTTP 402 PayWord & MCP SDK (v0.15.0)
+ * @newsatoshi/402 — Zero-Dependency Post-Quantum HTTP 402 PayWord & MCP SDK (v0.38.0, MIT License)
  *
  * Implements incremental O(1) Rivest–Shamir (1996) PayWord SHA-256 hash-chain metering
  * paired with live Newsatoshi L1 RFC-0022 PayWord Channel verification (`/api/channel`,

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 /**
- * newsatoshi-paywall — 10-Second Zero-Code HTTP 402 PayWords Reverse Proxy (v0.36.0)
+ * newsatoshi-paywall — 10-Second Zero-Code HTTP 402 PayWords Reverse Proxy (v0.38.0, MIT License)
  *
  * Put in front of ANY existing HTTP API, Ollama/vLLM/OpenAI-compatible LLM server,
  * or Streamable HTTP MCP server to monetize every call at 0% protocol fee and $0

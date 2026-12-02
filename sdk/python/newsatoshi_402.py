@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
-newsatoshi_402 — Zero-Dependency Post-Quantum HTTP 402 PayWord & MCP Python SDK (v0.15.0).
+newsatoshi_402 — Zero-Dependency Post-Quantum HTTP 402 PayWord & MCP Python SDK (v0.38.0, MIT License).
 
 Implements incremental O(1) Rivest–Shamir (1996) PayWord SHA-256 hash-chain verification
 (supporting up to 1,000,000 ticks per channel with sparse checkpoints), optional durable

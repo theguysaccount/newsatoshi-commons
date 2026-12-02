@@ -41,11 +41,11 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/theguysaccount/newsatoshi-paywall:v0.36.1
+            ghcr.io/theguysaccount/newsatoshi-paywall:v0.38.0
             ghcr.io/theguysaccount/newsatoshi-paywall:latest
           labels: |
             org.opencontainers.image.source=https://github.com/theguysaccount/newsatoshi-commons
             org.opencontainers.image.description=10-second zero-code HTTP 402 O(1) SHA-256 PayWords reverse proxy for Base, Optimism, and Arbitrum One
-            org.opencontainers.image.licenses=PolyForm-Noncommercial-1.0.0
+            org.opencontainers.image.licenses=MIT
           cache-from: type=gha,scope=paywall
           cache-to: type=gha,mode=max,scope=paywall

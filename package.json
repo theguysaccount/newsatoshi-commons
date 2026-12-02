@@ -18,6 +18,7 @@
   },
   "files": [
     "sdk/js/**",
+    "sdk/LICENSE-MIT",
     "skills/**",
     "README.md"
   ],
@@ -38,7 +39,7 @@
     "newsatoshi",
     "ai-agents"
   ],
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "license": "MIT",
   "homepage": "https://commons.newsatoshi.org/developers",
   "repository": {
     "type": "git",

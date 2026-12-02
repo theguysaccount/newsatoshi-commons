@@ -553,7 +553,7 @@ print(status, body)
             )
         },
         "code": snippet,
-        "licensing_note": "Core reference code is PolyForm-Noncommercial-1.0.0; wire spec is open (x402-foundation/x402#4494) and direct commercial partner licenses are available via contributors@newsatoshi.org."
+        "licensing_note": "Client SDKs (sdk/js, sdk/python), newsatoshi-paywall proxy, examples, wire spec (x402-foundation/x402#4494), and commercial usage of deployed immutable contracts are MIT-licensed; core hosted gateway code is PolyForm-Noncommercial-1.0.0 (commercial gateway licenses via contributors@newsatoshi.org)."
     }))
 }
 
