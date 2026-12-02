@@ -539,8 +539,14 @@ pub fn render_public_page(slug: &str, base_url: &str, wants_md: bool) -> Option<
                     "<h1>Newsatoshi (<code>LOVE</code>) Public Security Bug Bounty</h1>\n\
                      <p><strong>Verify the math. Break the code. Collect native <code>LOVE</code>.</strong> &middot; Mainnet v2 (<code>nsM2</code>)</p>\n\
                      <p>Artifacts: <a href=\"/bounty.md\">Full Bounty Rules (.md)</a> &middot; <a href=\"https://newsatoshi.org/bounty/\">Terminal Edition</a> &middot; <a href=\"https://github.com/theguysaccount/newsatoshi-rfc0021/blob/main/docs/AUDIT_SCOPE_V2.md\">Exact Target Scope &amp; SHA-256s</a> &middot; <a href=\"/whitepaper.pdf\">Satoshi-Format Whitepaper PDF</a></p>\n\
-                     <h2>Public Mainnet v2 Bounty Treasury</h2>\n\
-                     <p>Funded purely by fair-mined Mainnet v2 Proof-of-Work blocks and community contributions (zero premine):</p>\n\
+                     <h2>Public Mainnet v2 Bounty Treasury (2,500 LOVE Funded + 99 LOVE Live PriorLock)</h2>\n\
+                     <p>Funded purely by fair-mined Mainnet v2 Proof-of-Work blocks and voluntary transfers (zero premine). Every unit is cryptographically verifiable on-chain:</p>\n\
+                     <ul>\n\
+                       <li><strong>Funded Treasury Balance:</strong> <code>2,500.00000000 LOVE</code> (26 shielded notes, confirmed in AuxPoW Block <code>#978</code> <code>e5d15fec…abd5a243</code> via pure-SHA-2/384 Quartic <code>BatchSpend</code> STARK proofs: <code>K=16</code> tx <code>161ab68b…452a</code> + <code>K=10</code> tx <code>35a9211a…c525</code>).</li>\n\
+                       <li><strong>1-Click Browser Proof (99 LOVE note):</strong> <a href=\"https://newsatoshi.org/wallet/#show=nsnote1af734b0e0b0c1c6a54e206ba7a23f586daee77ede5e7c51b6ec6b133c51f572a0003164e02000000cb454418d85e65fd273331b4a11f2fa9ecdf8df2&amp;main\">Verify live in wallet.wasm &rarr;</a></li>\n\
+                       <li><strong>Read-Only Viewing Key (zero spend authority):</strong> <a href=\"https://newsatoshi.org/bounty/bounty-viewing-key.txt\">bounty-viewing-key.txt</a> (decrypts all 26 incoming envelopes from <code>/mainnet/api/envelopes?from=977</code>).</li>\n\
+                       <li><strong>Active L1 PriorLock Bond (99 LOVE):</strong> <a href=\"https://newsatoshi.org/mainnet/api/prior?id=90cb0c4e2369fd13243961df144a609189b0674d0daa21425d47ef37927c0f89\"><code>90cb0c4e…927c0f89</code></a> (automatic 50% L1 challenger bounty + 50% burn on disconfirmation).</li>\n\
+                     </ul>\n\
                      <pre>Mainnet v2 Shielded Bounty Address (ns1):\nns1af734b0e0b0c1c6a54e206ba7a23f586daee77ede5e7c51b6ec6b133c51f572a99d8cb66\n\nMine directly into the bounty treasury (0% fee solo pool):\nstratum+tcp://pool.newsatoshi.org:3333\nworker: ns1af734b0e0b0c1c6a54e206ba7a23f586daee77ede5e7c51b6ec6b133c51f572a99d8cb66.bounty</pre>\n\
                      <h2>Reward Tiers (Denominated in <code>LOVE</code>)</h2>\n\
                      <ul>\n\
