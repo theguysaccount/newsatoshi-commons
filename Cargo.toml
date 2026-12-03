@@ -2,7 +2,7 @@
 name = "newsatoshi-commons"
 version = "0.38.0"
 edition = "2021"
-license = "PolyForm-Noncommercial-1.0.0"
+license = "MIT"
 description = "Newsatoshi Commons Gateway (Mainnet v2 nsM2 + RFC-0030 Autonomous Cyber-Economy Clearinghouse + Universal Interoperability Layer + Branded Stablecoin & Sovereign STARK L2 Factory + Proof-of-Order Good-Deed Vault): 54 zero-auth MCP tools, 29 zero-sorry Lean 4 L2 theorems."
 
 [[bin]]

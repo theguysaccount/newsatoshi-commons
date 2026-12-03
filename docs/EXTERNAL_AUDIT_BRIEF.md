@@ -1,6 +1,6 @@
-# Newsatoshi External Security Audit Scope & Reproducibility Brief
+# Newsatoshi Independent Security Review & Reproducibility Brief (MIT)
 
-> **Purpose:** Turnkey technical scope, live contract addresses, formal verification reproduction commands, and security invariant checklist for independent external cryptographic & smart-contract security auditors (Trail of Bits, Spearbit, Zellic, NCC Group, Quarkslab, OtterSec).
+> **Purpose:** Turnkey technical scope, live contract addresses, formal verification reproduction commands, and security invariant checklist for independent cryptography and smart-contract researchers reviewing the 100% **MIT-licensed** Newsatoshi L1 (`v1.2.5`) and Commons (`v0.38.0`) repositories.
 
 ---
 
@@ -27,7 +27,7 @@
 | `NewsatoshiPayWordChannel.sol` | Base (`8453`) | `0x971BA814Df91c20DcA3aDd870C2B55d643965C50` | `https://repo.sourcify.dev/8453/0x971BA814Df91c20DcA3aDd870C2B55d643965C50` |
 | `NewsatoshiPayWordChannel.sol` | Optimism (`10`), Arbitrum One (`42161`) | `0x3DeBB6d5ae490e6cF4F966585e000028111CF106` | `https://repo.sourcify.dev/10/0x3DeBB6d5ae490e6cF4F966585e000028111CF106` |
 | `NewsatoshiHtlc.sol` | Base (`8453`), Optimism (`10`), Arbitrum (`42161`), Polygon (`137`) | `0xF564A8F600B02981Bc02aC62a2B7d0C8dC638987` | `https://repo.sourcify.dev/8453/0xF564A8F600B02981Bc02aC62a2B7d0C8dC638987` |
-| `NewsatoshiBackingVault.sol` | Base (`8453`), Optimism (`10`), Arbitrum (`42161`), Polygon (`137`) | `0x37Ed94525DBE408fA72cDd156409875666679265` | `https://repo.sourcify.dev/8453/0x37Ed94525DBE408fA72cDd156409875666679265` |
+| `NewsatoshiBackingVault.sol` *(one-way reserve anchor — no withdrawal path)* | Base (`8453`), Optimism (`10`), Arbitrum (`42161`), Polygon (`137`) | `0x37Ed94525DBE408fA72cDd156409875666679265` | `https://repo.sourcify.dev/8453/0x37Ed94525DBE408fA72cDd156409875666679265` |
 | `NewsatoshiFairCurveFactory.sol` | Base (`8453`) | `0xF6bE782819a8eD0D1556A8f5DC3223f9eb13a933` | `https://repo.sourcify.dev/8453/0xF6bE782819a8eD0D1556A8f5DC3223f9eb13a933` |
 
 - **Primary Solidity & L2 Audit Targets:**
@@ -59,6 +59,6 @@ cd ../../auxpow-stratum && python3 -m unittest test_stratum_auxpow.py
 ---
 
 ## 3. Security Contact & Public Bug Bounty
-- **Public Bug Bounty Terms:** `https://newsatoshi.org/bounty/` (`docs/BUG_BOUNTY.md`)
-- **Public 5-Round AI Adversarial Review Log:** `https://newsatoshi.org/audit-log/`
-- **Disclosure / Audit Inquiries:** `security@newsatoshi.org`
+- **Public Bug Bounty Terms (`2,500 LOVE` On-Chain Treasury):** `https://newsatoshi.org/bounty/` (`docs/BUG_BOUNTY.md`)
+- **Pre-Genesis Formal Verification & Review Log:** `https://newsatoshi.org/audit-log/`
+- **Disclosure / Research Inquiries:** `security@newsatoshi.org`

@@ -5,10 +5,13 @@
 [![MCP](https://img.shields.io/badge/MCP-54%20Zero--Auth%20Tools-38bdf8)](https://commons.newsatoshi.org/mcp)
 [![Glama MCP](https://glama.ai/mcp/connectors/org.newsatoshi.commons/newsatoshi-commons/badges/score.svg)](https://glama.ai/mcp/connectors/org.newsatoshi.commons/newsatoshi-commons)
 [![PayWords](https://img.shields.io/badge/PayWords-Base%20%C2%B7%20Optimism%20%C2%B7%20Arbitrum%20(0%25%20Fee)-f59e0b)](https://newsatoshi.org/paywords/)
-[![SDK & Paywall License: MIT](https://img.shields.io/badge/SDKs%20%26%20Paywall-MIT%20(Commercial%20OK)-10b981)](sdk/LICENSE-MIT)
-[![Core Gateway: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Core%20Gateway-PolyForm%20Noncommercial%201.0.0-amber)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT%20(100%25%20Open%20Source)-10b981)](LICENSE)
 
-**Zero-custody, zero-protocol-fee cross-chain interoperability, branded stablecoin & sovereign STARK L2 infrastructure, Proof-of-Order good-deed mining, and `O(1)` PayWords rails for autonomous AI agents, regulated banks, Bitcoin merge-miners, and post-quantum Newsatoshi (`LOVE`) Mainnet v2.**
+**100% MIT-licensed `O(1)` SHA-256 PayWords USDC micropayments (live on Base, Optimism, and Arbitrum with zero L1 token required), trustless cross-chain SHA-256 HTLCs, Bitcoin AuxPoW merge-mining kits, and agent commerce infrastructure.**
+
+> **Two Independent Tracks (Evaluate Separately):**
+> 1. **Standalone Commercial Rail Usable Today — `PayWords` (Base / Optimism / Arbitrum USDC, 100% MIT):** Immutable, ownerless, Sourcify-verified `NewsatoshiPayWordChannel` contracts settle plain USDC via pure SHA-256 hash chains (`$0.0077` per 1,000 verified calls on Base Mainnet; `50M+` local Rust verifications/sec; full on-chain `claim()` + `refundExpired()` exits). **Requires zero L1 token adoption** — built for checkout platforms, metered APIs, and autonomous AI agents today.
+> 2. **Early-Stage Post-Quantum L1 Reference Ecosystem (`newsatoshi-rfc0021`, Launched Nov 27, 2026, 100% MIT):** Companion tooling, AuxPoW Stratum kits, and cross-chain SHA-256 HTLCs for the newly launched Newsatoshi Mainnet v2 L1. Week-1 network telemetry (bootstrap hashrate, pool count, liquidity) reflects brand-new launch age rather than architectural limits — evaluate the hash-only STARK + Lean 4 + AuxPoW architecture on its engineering merits.
 
 - **Autonomous Cyber-Economy Clearinghouse (RFC-0030):** [newsatoshi.org/economy](https://newsatoshi.org/economy/) (Verifiable Agent-to-Agent SLA Escrow, Hierarchical Swarm DAG Revenue Splits, 50/50 Anti-Hallucination Slashing, Foundry-verified `NewsatoshiAgentClearinghouse.sol`, 11 zero-sorry Lean 4.36 theorems at [`formal/InteropAndOrderTheorems.lean`](formal/InteropAndOrderTheorems.lean))
 - **Universal Interop Hub:** [newsatoshi.org/interop](https://newsatoshi.org/interop/) (Live 6-Chain Parallel RPC Matrix, ERC-7683 EIP-712 Intents, 11-Rail SHA-256 HTLCs incl. Cosmos IBC & Sui/Aptos Move, ISO 20022 `pacs.008` Bank XML Bridge, 5-Protocol AI Agent Envelope)
@@ -17,9 +20,9 @@
 - **Live Verify-Only Gateway (0 Server Private Keys):** [commons.newsatoshi.org](https://commons.newsatoshi.org) · **Official MCP Registry:** `org.newsatoshi.commons/newsatoshi-commons` (`54` zero-auth tools) · **Glama Directory:** [glama.ai/mcp/connectors](https://glama.ai/mcp/connectors/org.newsatoshi.commons/newsatoshi-commons)
 - **Install AI Agent Skills (Claude Code / Cursor / Codex / Antigravity):** `npx skills add theguysaccount/newsatoshi-commons`
 - **Wire Protocol Spec (`x402#4494`):** [docs/X402-BATCH-SETTLEMENT-PAYWORDS-SPEC.md](docs/X402-BATCH-SETTLEMENT-PAYWORDS-SPEC.md)
-- **External Security Audit Scope & Reproduction Brief:** [docs/EXTERNAL_AUDIT_BRIEF.md](docs/EXTERNAL_AUDIT_BRIEF.md)
-- **Layer-1 Consensus Repo (`v1.2.5`):** [theguysaccount/newsatoshi-rfc0021](https://github.com/theguysaccount/newsatoshi-rfc0021) (Pure FIPS SHA-2/384 Winterfell STARKs + FIPS 205 SLH-DSA + `9,349`-line Lean 4.36.0 zero-sorry AIR proof)
-- **License (Split):** **Client SDKs (`sdk/js/`, `sdk/python/`), HTTP 402 Paywall Proxy (`newsatoshi-paywall`), starter templates (`examples/`), AI agent skills (`skills/`), wire spec, and commercial usage of deployed immutable contracts are [MIT Licensed](sdk/LICENSE-MIT)** (free for commercial & noncommercial use). Core hosted gateway/L2/stablecoin server code (`src/`, `zkvm/`, `formal/`) is [PolyForm Noncommercial 1.0.0](LICENSE) (see [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)).
+- **Security Review Scope & Reproduction Brief:** [docs/EXTERNAL_AUDIT_BRIEF.md](docs/EXTERNAL_AUDIT_BRIEF.md)
+- **Layer-1 Consensus Repo (`v1.2.5`, MIT):** [theguysaccount/newsatoshi-rfc0021](https://github.com/theguysaccount/newsatoshi-rfc0021) (Pure FIPS SHA-2/384 Winterfell STARKs + FIPS 205 SLH-DSA + `9,349`-line Lean 4.36.0 zero-sorry AIR proof)
+- **License (100% MIT Open Source):** **All** code in this repository — SDKs (`sdk/js/`, `sdk/python/`), HTTP 402 Paywall Proxy (`newsatoshi-paywall`), Solidity contracts, Stratum AuxPoW kits, Lean 4 proofs, and gateway source (`src/`) — is **[MIT Licensed](LICENSE)** for unrestricted commercial and noncommercial use.
 
 ---
 

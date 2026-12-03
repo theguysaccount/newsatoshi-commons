@@ -29,9 +29,9 @@ All four mainnets share the **exact same immutable, ownerless contract addresses
 | **Optimism** | `10` | [OP Etherscan](https://optimistic.etherscan.io/address/0xF564A8F600B02981Bc02aC62a2B7d0C8dC638987) · [Sourcify](https://repo.sourcify.dev/10/0xF564A8F600B02981Bc02aC62a2B7d0C8dC638987) | [`0xf231d7…2981`](https://optimistic.etherscan.io/tx/0xf231d7bfba9d8f54ae90af40f6c7eea484607122a554026972fb09671d522981) | [`0xdb4ee9…81b8`](https://optimistic.etherscan.io/tx/0xdb4ee991b86febd16a60c6a8a29a6ed4ac2d0dd92aebbc6a835f1d9c195881b8) |
 | **Polygon PoS** | `137` | [Polygonscan](https://polygonscan.com/address/0xF564A8F600B02981Bc02aC62a2B7d0C8dC638987) · [Sourcify](https://repo.sourcify.dev/137/0xF564A8F600B02981Bc02aC62a2B7d0C8dC638987) | [`0x62362d…a756`](https://polygonscan.com/tx/0x62362df325ce2ce22f9d83cf945778699f75dd8445ce5d0c453c63b6cd2ea756) | [`0x868f34…4fb4`](https://polygonscan.com/tx/0x868f347586d34f4c09bb6aae2b6b9c0f0ec657ab5f2dbfa87b22197aa8f94fb4) |
 
-### 2. `NewsatoshiBackingVault.sol` (`0x37Ed94525DBE408fA72cDd156409875666679265`)
+### 2. `NewsatoshiBackingVault.sol` (`0x37Ed94525DBE408fA72cDd156409875666679265`) — One-Way Reserve Anchor Only
 
-Non-custodial, ownerless Proof-of-Backing reserve & Web4 business charter anchor contract (`12/12` Foundry tests including 256 fuzz runs). Assets deposited with `depositEth` / `depositErc20` permanently back the Newsatoshi ecosystem — there is **zero owner, zero admin, zero proxy, and zero withdrawal path**.
+Non-custodial, ownerless **one-way** Proof-of-Backing reserve & Web4 business charter anchor contract (`12/12` Foundry tests including 256 fuzz runs). **Important:** There is **zero owner, zero admin, zero proxy, and zero withdrawal path** — anything deposited with `depositEth` / `depositErc20` is locked permanently. Do **not** deposit user funds expecting redemption; for two-way redeemable settlement with explicit `claim()` and `refundExpired()` exits, use `NewsatoshiPayWordChannel.sol` or `NewsatoshiHtlc.sol`.
 
 | Mainnet | Chain ID | Explorer & Sourcify | Deploy TX | Live Proven On-Chain Backing |
 |---|---|---|---|---|
@@ -40,7 +40,9 @@ Non-custodial, ownerless Proof-of-Backing reserve & Web4 business charter anchor
 | **Optimism** | `10` | [OP Etherscan](https://optimistic.etherscan.io/address/0x37Ed94525DBE408fA72cDd156409875666679265) · [Sourcify](https://repo.sourcify.dev/10/0x37Ed94525DBE408fA72cDd156409875666679265) | [`0x153204…cca4`](https://optimistic.etherscan.io/tx/0x15320488f4a23e999e1a5036f8eb629c3259357be139bd14cd258e26e7e8cca4) | Live & ready for `depositEth` / `depositErc20` / `registerCharterAnchor` |
 | **Polygon PoS** | `137` | [Polygonscan](https://polygonscan.com/address/0x37Ed94525DBE408fA72cDd156409875666679265) · [Sourcify](https://repo.sourcify.dev/137/0x37Ed94525DBE408fA72cDd156409875666679265) | [`0xbe08c5…e97`](https://polygonscan.com/tx/0xbe08c50f1d29aab8efcfa017d6832ee56dc24f95f796f0458296caaf84dc0e97) | Live & ready for `depositEth` / `depositErc20` / `registerCharterAnchor` |
 
-### 3. `NewsatoshiBaseMirror.sol` (`wLOVE`) & Burned Uniswap V3 Pool on Base Mainnet
+### 3. `NewsatoshiBaseMirror.sol` (`wLOVE`) — Unbridged Experimental Base ERC-20 (Historical)
+
+> **Important Disclosure:** `wLOVE` is an independent, experimental Base ERC-20 mirror with **NO on-chain bridge or redemption path to native Mainnet v2 `LOVE`**. Native `LOVE` exists exclusively on Mainnet v2 L1 (acquired via Bitcoin AuxPoW merge-mining or peer-to-peer SHA-256 HTLC swaps).
 
 - **Token (`wLOVE`, 0 owner, 0 mint, 0 tax, Sourcify `exact_match`):** [`0x0A3ccFb3fF981a22A264Aa05CD8b77d06C2732A3`](https://basescan.org/address/0x0A3ccFb3fF981a22A264Aa05CD8b77d06C2732A3) · [Sourcify](https://repo.sourcify.dev/8453/0x0A3ccFb3fF981a22A264Aa05CD8b77d06C2732A3)
 - **Uniswap V3 `wLOVE / WETH` (1%) Full-Range Pool:** [`0x08ddc8C3fc09ACdab6802a13B26631f47ABcB888`](https://basescan.org/address/0x08ddc8C3fc09ACdab6802a13B26631f47ABcB888) · [Uniswap](https://app.uniswap.org/swap?chain=base&outputCurrency=0x0A3ccFb3fF981a22A264Aa05CD8b77d06C2732A3) · [DEXScreener](https://dexscreener.com/base/0x08ddc8C3fc09ACdab6802a13B26631f47ABcB888) · [GeckoTerminal](https://www.geckoterminal.com/base/pools/0x08ddc8c3fc09acdab6802a13b26631f47abcb888)
