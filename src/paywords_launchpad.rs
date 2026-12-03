@@ -553,7 +553,7 @@ print(status, body)
             )
         },
         "code": snippet,
-        "licensing_note": "Client SDKs (sdk/js, sdk/python), newsatoshi-paywall proxy, examples, wire spec (x402-foundation/x402#4494), and commercial usage of deployed immutable contracts are MIT-licensed; core hosted gateway code is PolyForm-Noncommercial-1.0.0 (commercial gateway licenses via contributors@newsatoshi.org)."
+        "licensing_note": "100% MIT-licensed across SDKs (sdk/js, sdk/python), newsatoshi-paywall proxy, Solidity contracts, examples, wire spec (x402-foundation/x402#4494), and gateway source code (free for unrestricted commercial and noncommercial use)."
     }))
 }
 

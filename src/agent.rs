@@ -724,7 +724,7 @@ pub fn render_public_page(slug: &str, base_url: &str, wants_md: bool) -> Option<
             if wants_md {
                 let md = format!(
                     "# About Newsatoshi Commons\n\n\
-                     Newsatoshi Commons (`{base_url}`) uses a split license: the client SDKs (`sdk/js`, `sdk/python`), HTTP 402 PayWords reverse proxy (`newsatoshi-paywall`), examples, skills, wire spec, and commercial usage of deployed immutable contracts are **MIT-licensed** (commercial use permitted); core hosted gateway infrastructure is source-available (`PolyForm-Noncommercial-1.0.0`, see `COMMERCIAL_LICENSE.md`).\n\n\
+                     Newsatoshi Commons (`{base_url}`) is **100% MIT-licensed** across client SDKs (`sdk/js`, `sdk/python`), HTTP 402 PayWords reverse proxy (`newsatoshi-paywall`), Solidity contracts, examples, skills, wire spec, and server source (unrestricted commercial & noncommercial use).\n\n\
                      ## Architecture & Design Principles\n\
                      - **Zero Custody & Zero Server Keys:** Production runs in strict `--verify-only` mode with zero private signing keys on server hardware.\n\
                      - **Post-Quantum Cryptography End-to-End:** Uses NIST FIPS 205 SLH-DSA, stateful XMSS Merkle-Lamport trees, pure-SHA-256 PayWord hash-chains, and Winterfell 0.13 transparent STARK proofs with zero trusted setup.\n\
@@ -739,7 +739,7 @@ pub fn render_public_page(slug: &str, base_url: &str, wants_md: bool) -> Option<
                     "About Newsatoshi Commons",
                     "Mission, zero-custody verify-only architecture, post-quantum cryptography, and open-source transparency of Newsatoshi Commons.",
                     "<h1>About Newsatoshi Commons</h1>\n\
-                     <p>Newsatoshi Commons uses a split license: the client SDKs (<code>sdk/js</code>, <code>sdk/python</code>), <code>newsatoshi-paywall</code> HTTP 402 reverse proxy, starter templates, wire spec, and commercial usage of deployed immutable contracts are <strong>MIT-licensed</strong> (commercial use freely permitted); core hosted gateway infrastructure is source-available (<code>PolyForm-Noncommercial-1.0.0</code>, see <code>COMMERCIAL_LICENSE.md</code>).</p>\n\
+                     <p>Newsatoshi Commons is <strong>100% MIT-licensed</strong> across client SDKs (<code>sdk/js</code>, <code>sdk/python</code>), <code>newsatoshi-paywall</code> HTTP 402 reverse proxy, Solidity contracts, starter templates, wire spec, and server source (free for commercial &amp; noncommercial use).</p>\n\
                      <h2>Zero-Custody, Verify-Only Architecture</h2>\n\
                      <p>The live public deployment at <code>commons.newsatoshi.org</code> runs in strict <code>--verify-only</code> mode and holds zero private signing keys on server disks or memory. All land deed attestations and physical energy telemetry packets are signed offline using NIST FIPS 205 SLH-DSA or stateful XMSS keys and verified cryptographically alongside Winterfell 0.13 transparent STARK proofs.</p>\n\
                      <h2>Verifiable Open Source</h2>\n\
@@ -1335,7 +1335,7 @@ pub fn render_openapi_json(base_url: &str) -> Value {
                 "email": "commons@newsatoshi.org"
             },
             "license": {
-                "name": "PolyForm-Noncommercial-1.0.0",
+                "name": "MIT",
                 "url": "https://github.com/theguysaccount/newsatoshi-commons/blob/main/LICENSE"
             },
             "x-versioning-policy": format!("{base_url}/docs#versioning"),

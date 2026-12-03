@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 /// @title NewsatoshiFairCurveFactory — Ownerless, Zero-Premine, PayWords-Revenue-Backed Fair Bonding Curve Launchpad
