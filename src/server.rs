@@ -1,5 +1,5 @@
 use crate::agent::{
-    build_http_402_challenge, compute_network_metrics, handle_mcp_jsonrpc, render_agent_card_json,
+    build_http_402_challenge, compute_network_metrics, handle_mcp_with_seed, render_agent_card_json,
     render_agent_skills_index_json, render_api_catalog_json, render_llms_full_txt,
     render_llms_txt, render_mcp_manifest_json, render_mcp_server_card_json, render_og_image_svg,
     render_openapi_json, render_public_page, render_robots_txt, render_sitemap_xml,
@@ -95,6 +95,7 @@ struct CachedBacking {
 }
 
 struct AppState {
+    mcp: crate::mcp_counts::Boundary,
     engine: Mutex<CommonsEngine>,
     state_file: PathBuf,
     nsusd_engine: Mutex<crate::nsusd::NsUsdEngine>,
@@ -269,6 +270,7 @@ pub fn spawn_server(config: ServerConfig) -> Result<RunningServer, String> {
         load_json_or_default(&cyber_economy_state_file);
     let state = Arc::new(AppState {
         engine: Mutex::new(engine),
+        mcp: crate::mcp_counts::Boundary::from_state_file(&config.state_file),
         state_file: config.state_file,
         nsusd_engine: Mutex::new(nsusd_engine),
         nsusd_state_file,
@@ -386,6 +388,7 @@ pub fn run_server_blocking(config: ServerConfig) -> Result<(), String> {
         load_json_or_default(&cyber_economy_state_file);
     let state = Arc::new(AppState {
         engine: Mutex::new(engine),
+        mcp: crate::mcp_counts::Boundary::from_state_file(&config.state_file),
         state_file: config.state_file,
         nsusd_engine: Mutex::new(nsusd_engine),
         nsusd_state_file,
@@ -729,6 +732,11 @@ fn handle_request(req: Request, state: &AppState) {
 
     if method == Method::Options {
         respond_empty(req, 204);
+        return;
+    }
+
+    if path == "/mcp" && !state.mcp.allow(&req, false) {
+        respond_json(req, 429, &json!({"error": "MCP request limit reached. Retry next minute."}));
         return;
     }
 
@@ -1985,6 +1993,21 @@ fn handle_request(req: Request, state: &AppState) {
                 crate::paywords_launchpad::SDK_DTS_SOURCE.to_string(),
             );
         }
+        (Method::Get, "/api/v2/paid/settlement") => {
+            // A missing operator token normally enables local development. This is always private.
+            let (status, body) = if state.admin_token_digest.is_some() && is_authorized_operator(&req, state) {
+                (200, crate::paywords_launchpad::operator_settlement_details())
+            } else {
+                (401, json!({"ok": false, "error": "Operator authentication required"}))
+            };
+            let resp = Response::from_data(serde_json::to_vec(&body).unwrap_or_default())
+                .with_status_code(StatusCode(status))
+                .with_header(Header::from_bytes("Content-Type", "application/json; charset=utf-8").unwrap())
+                .with_header(Header::from_bytes("X-Content-Type-Options", "nosniff").unwrap())
+                .with_header(Header::from_bytes("Cache-Control", "private, no-store").unwrap())
+                .with_header(Header::from_bytes("Vary", "Authorization").unwrap());
+            let _ = req.respond(resp);
+        }
         (Method::Get, "/api/v2/paid/status") => {
             let base_url = infer_base_url(&req);
             let out = crate::paywords_launchpad::get_paid_api_catalog_and_status(&base_url);
@@ -2449,6 +2472,7 @@ fn handle_request(req: Request, state: &AppState) {
             respond_json(req, 200, &render_openapi_json(&base_url));
         }
         (Method::Get, "/mcp") => {
+            state.mcp.record(&req, Some("server/discover".into()), None);
             let base_url = infer_base_url(&req);
             respond_json(req, 200, &render_mcp_manifest_json(&base_url));
         }
@@ -2476,34 +2500,56 @@ fn handle_request(req: Request, state: &AppState) {
                     return;
                 }
             };
-            let force_refresh = rpc_val
+            let counter = crate::mcp_counts::label(&rpc_val);
+            if rpc_val["method"] == "tools/call" && !state.mcp.allow(&req, true) {
+                let body = json!({"jsonrpc":"2.0", "id":rpc_val.get("id"),
+                    "error":{"code":-32000,"message":"Tool limit reached. Retry next minute."}});
+                state.mcp.record(&req, counter, Some(&body));
+                respond_json(req, 429, &body);
+                return;
+            }
+            if let Some((status, body)) = crate::agent::static_mcp_reply(&rpc_val, &base_url) {
+                state.mcp.record(&req, counter, body.as_ref());
+                match body {
+                    Some(value) => respond_json(req, status, &value),
+                    None => respond_empty(req, status),
+                }
+                return;
+            }
+            let tool = (rpc_val["method"] == "tools/call")
+                .then(|| rpc_val["params"]["name"].as_str())
+                .flatten();
+            let accepts_refresh = matches!(
+                tool,
+                Some("newsatoshi_get_network_status" | "newsatoshi_get_mining_economics" | "newsatoshi_get_backing_proof")
+            );
+            let force_refresh = accepts_refresh && rpc_val
                 .get("params")
                 .and_then(|p| p.get("arguments"))
                 .and_then(|a| a.get("refresh"))
                 .and_then(|b| b.as_bool())
                 .unwrap_or(false);
-            let seed = state.get_seed_snapshot(force_refresh);
-            let is_backing_tool = rpc_val
-                .get("params")
-                .and_then(|p| p.get("name"))
-                .and_then(|n| n.as_str())
-                == Some("newsatoshi_get_backing_proof");
+            let seed = std::cell::OnceCell::new();
+            let load_seed = || seed.get_or_init(|| state.get_seed_snapshot(force_refresh));
+            let is_backing_tool = tool == Some("newsatoshi_get_backing_proof");
             let backing_opt = if is_backing_tool {
+                load_seed();
                 Some(state.get_backing_summary(force_refresh))
             } else {
                 None
             };
             let engine = state.engine.lock().unwrap_or_else(|e| e.into_inner());
-            let (status, maybe_body) = handle_mcp_jsonrpc(
+            let (status, maybe_body) = handle_mcp_with_seed(
                 &rpc_val,
                 &base_url,
                 &engine,
-                &seed,
+                load_seed,
                 backing_opt.as_ref(),
                 &state.seed_client,
                 state.mainnet_seed_client.as_ref(),
             );
             drop(engine);
+            state.mcp.record(&req, counter, maybe_body.as_ref());
             match maybe_body {
                 Some(resp_json) => respond_json(req, status, &resp_json),
                 None => respond_empty(req, status),

@@ -1,6 +1,7 @@
 #![recursion_limit = "256"]
 
 pub mod agent;
+mod mcp_counts;
 pub mod backing;
 pub mod crypto;
 pub mod crypto_tools;

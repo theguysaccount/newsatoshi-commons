@@ -5,6 +5,7 @@ primary_region = "iad"
   dockerfile = "Dockerfile"
 
 [env]
+  COMMONS_MCP_COUNTS = "1"
   COMMONS_VERIFY_ONLY = "1"
   COMMONS_SEED_URL = "https://newsatoshi-seed.fly.dev/status"
   COMMONS_MAINNET_SEED_URL = "https://newsatoshi.org/mainnet/status"

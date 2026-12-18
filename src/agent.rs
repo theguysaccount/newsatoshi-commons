@@ -3113,49 +3113,15 @@ pub fn mcp_tools_list() -> Value {
     })
 }
 
-/// Dispatches a single MCP JSON-RPC 2.0 request and returns `(http_status, optional_json_body)`.
-#[allow(clippy::too_many_arguments)]
-pub fn handle_mcp_jsonrpc(
-    req_val: &Value,
-    base_url: &str,
-    engine: &CommonsEngine,
-    seed_snapshot: &SeedSnapshot,
-    backing_snapshot: Option<&BackingProofSummary>,
-    testnet_client: &SeedStatusClient,
-    mainnet_client: Option<&SeedStatusClient>,
-) -> (u16, Option<Value>) {
-    let id = req_val.get("id").cloned();
-    let method = req_val.get("method").and_then(|m| m.as_str()).unwrap_or("");
-    let params = req_val.get("params").cloned().unwrap_or_else(|| json!({}));
-
-    // JSON-RPC notifications have no id and expect 202 Accepted with no response payload.
-    if id.is_none() && method.starts_with("notifications/") {
-        return (202, None);
+/// Answer pure protocol requests before consulting any live network or ledger state.
+pub(crate) fn static_mcp_reply(req_val: &Value, base_url: &str) -> Option<(u16, Option<Value>)> {
+    let method = req_val.get("method").and_then(Value::as_str).unwrap_or("");
+    if req_val.get("id").is_none() && method.starts_with("notifications/") {
+        return Some((202, None));
     }
-
-    let id_val = id.unwrap_or(Value::Null);
-
-    let ok_resp = |result: Value| -> (u16, Option<Value>) {
-        (
-            200,
-            Some(json!({
-                "jsonrpc": "2.0",
-                "id": id_val,
-                "result": result
-            })),
-        )
-    };
-    let err_resp = |code: i64, msg: String| -> (u16, Option<Value>) {
-        (
-            200,
-            Some(json!({
-                "jsonrpc": "2.0",
-                "id": id_val,
-                "error": { "code": code, "message": msg }
-            })),
-        )
-    };
-
+    let ok_resp = |result: Value| Some((200, Some(json!({
+        "jsonrpc": "2.0", "id": req_val.get("id"), "result": result
+    }))));
     match method {
         "initialize" => ok_resp(json!({
             "protocolVersion": "2025-03-26",
@@ -3190,6 +3156,65 @@ pub fn handle_mcp_jsonrpc(
                 }
             ]
         })),
+        _ => None,
+    }
+}
+
+/// Dispatches a single MCP JSON-RPC 2.0 request and returns `(http_status, optional_json_body)`.
+#[allow(clippy::too_many_arguments)]
+pub fn handle_mcp_jsonrpc(
+    req_val: &Value,
+    base_url: &str,
+    engine: &CommonsEngine,
+    seed_snapshot: &SeedSnapshot,
+    backing_snapshot: Option<&BackingProofSummary>,
+    testnet_client: &SeedStatusClient,
+    mainnet_client: Option<&SeedStatusClient>,
+) -> (u16, Option<Value>) {
+    handle_mcp_with_seed(
+        req_val, base_url, engine, || seed_snapshot, backing_snapshot, testnet_client, mainnet_client,
+    )
+}
+
+/// Only tools reading the network snapshot should cause an upstream lookup.
+pub(crate) fn handle_mcp_with_seed<'a>(
+    req_val: &Value,
+    base_url: &str,
+    engine: &CommonsEngine,
+    seed: impl Fn() -> &'a SeedSnapshot,
+    backing_snapshot: Option<&BackingProofSummary>,
+    testnet_client: &SeedStatusClient,
+    mainnet_client: Option<&SeedStatusClient>,
+) -> (u16, Option<Value>) {
+    if let Some(reply) = static_mcp_reply(req_val, base_url) {
+        return reply;
+    }
+    let method = req_val.get("method").and_then(Value::as_str).unwrap_or("");
+    let params = req_val.get("params").cloned().unwrap_or_else(|| json!({}));
+    let id_val = req_val.get("id").cloned().unwrap_or(Value::Null);
+
+    let ok_resp = |result: Value| -> (u16, Option<Value>) {
+        (
+            200,
+            Some(json!({
+                "jsonrpc": "2.0",
+                "id": id_val,
+                "result": result
+            })),
+        )
+    };
+    let err_resp = |code: i64, msg: String| -> (u16, Option<Value>) {
+        (
+            200,
+            Some(json!({
+                "jsonrpc": "2.0",
+                "id": id_val,
+                "error": { "code": code, "message": msg }
+            })),
+        )
+    };
+
+    match method {
         "resources/read" => {
             let uri = params.get("uri").and_then(|u| u.as_str()).unwrap_or("");
             let api_state = engine.to_api_state();
@@ -3198,14 +3223,14 @@ pub fn handle_mcp_jsonrpc(
                     "contents": [{
                         "uri": uri,
                         "mimeType": "text/markdown",
-                        "text": render_llms_txt(base_url, &api_state, seed_snapshot)
+                        "text": render_llms_txt(base_url, &api_state, seed())
                     }]
                 })),
                 "newsatoshi://network/status" => ok_resp(json!({
                     "contents": [{
                         "uri": uri,
                         "mimeType": "application/json",
-                        "text": serde_json::to_string_pretty(seed_snapshot).unwrap_or_default()
+                        "text": serde_json::to_string_pretty(seed()).unwrap_or_default()
                     }]
                 })),
                 "newsatoshi://commons/state" => ok_resp(json!({
@@ -3223,7 +3248,7 @@ pub fn handle_mcp_jsonrpc(
             let args = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
 
             let tool_result: Result<Value, String> = match tool_name {
-                "newsatoshi_get_network_status" => Ok(serde_json::to_value(seed_snapshot).unwrap_or_default()),
+                "newsatoshi_get_network_status" => Ok(serde_json::to_value(seed()).unwrap_or_default()),
                 "newsatoshi_get_commons_state" => Ok(serde_json::to_value(engine.to_api_state()).unwrap_or_default()),
                 "newsatoshi_compile_btc_love_swap" => {
                     serde_json::from_value::<CompileSwapRequest>(args)
@@ -3370,14 +3395,14 @@ pub fn handle_mcp_jsonrpc(
                         .get("hashrate_ths")
                         .and_then(|v| v.as_f64())
                         .unwrap_or(1.2);
-                    Ok(compute_network_metrics(seed_snapshot, ths))
+                    Ok(compute_network_metrics(seed(), ths))
                 }
                 "newsatoshi_get_backing_proof" => {
                     if let Some(snap) = backing_snapshot {
                         Ok(serde_json::to_value(snap).unwrap_or_default())
                     } else {
                         let api_state = engine.to_api_state();
-                        let fresh = fetch_live_backing_summary(&api_state, seed_snapshot, false);
+                        let fresh = fetch_live_backing_summary(&api_state, seed(), false);
                         Ok(serde_json::to_value(fresh).unwrap_or_default())
                     }
                 }
@@ -3689,7 +3714,7 @@ pub fn handle_mcp_jsonrpc(
                         .and_then(|p| crate::zktls::verify_zktls_proof(&p))
                 }
                 "newsatoshi_check_v2_cutover_readiness" => {
-                    Ok(crate::cutover::evaluate_v2_cutover_readiness(seed_snapshot))
+                    Ok(crate::cutover::evaluate_v2_cutover_readiness(seed()))
                 }
                 "newsatoshi_compile_bonded_p2p_offer" => {
                     serde_json::from_value::<crate::p2p::BondedP2pOfferRequest>(args)
@@ -3708,15 +3733,15 @@ pub fn handle_mcp_jsonrpc(
                 "newsatoshi_benchmark_l2_perfection_batch" => {
                     let count = args.get("tx_count").and_then(|v| v.as_u64()).unwrap_or(2_000) as usize;
                     let eng = crate::nsusd::NsUsdEngine::new();
-                    crate::l2_rollup::run_live_l2_batch_benchmark(count, seed_snapshot, eng.solvency_root())
+                    crate::l2_rollup::run_live_l2_batch_benchmark(count, seed(), eng.solvency_root())
                 }
                 "newsatoshi_simulate_sovereign_factory" => {
                     let ticker = args.get("ticker").and_then(|v| v.as_str()).unwrap_or("BANKUSD");
                     let issuer = args.get("issuer_name").and_then(|v| v.as_str()).unwrap_or("Founding Reserve Bank");
                     let model = args.get("backing_model").and_then(|v| v.as_str()).unwrap_or("regulated_bank_reserve");
                     let slug = args.get("l2_slug").and_then(|v| v.as_str()).unwrap_or("founding-bank-l2");
-                    let l1_h = seed_snapshot.mainnet_status.as_ref().map(|s| s.height).unwrap_or(0);
-                    let l1_tip = seed_snapshot
+                    let l1_h = seed().mainnet_status.as_ref().map(|s| s.height).unwrap_or(0);
+                    let l1_tip = seed()
                         .mainnet_status
                         .as_ref()
                         .map(|s| s.tip.as_str())
@@ -3777,8 +3802,8 @@ pub fn handle_mcp_jsonrpc(
                     })
                 }
                 "newsatoshi_simulate_universal_interop" => {
-                    let l1_h = seed_snapshot.mainnet_status.as_ref().map(|s| s.height).unwrap_or(0);
-                    let l1_tip = seed_snapshot
+                    let l1_h = seed().mainnet_status.as_ref().map(|s| s.height).unwrap_or(0);
+                    let l1_tip = seed()
                         .mainnet_status
                         .as_ref()
                         .map(|s| s.tip.as_str())

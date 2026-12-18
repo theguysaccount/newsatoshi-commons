@@ -1766,8 +1766,8 @@ fn build_paid_402_challenge(base_url: &str, endpoint_path: &str, reason: &str) -
     })
 }
 
-/// Honest live status & catalog of production PayWords-gated agent micro-APIs (zero fake counters).
-pub fn get_paid_api_catalog_and_status(base_url: &str) -> Value {
+// Sensitive settlement data is available only to an authenticated operator.
+pub(crate) fn operator_settlement_details() -> Value {
     let mut active_channels = Vec::new();
     let mut total_calls: u64 = 0;
     if let Ok(guard) = paid_store().lock() {
@@ -1794,14 +1794,28 @@ pub fn get_paid_api_catalog_and_status(base_url: &str) -> Value {
         }
     }
     json!({
+        "verified_funded_channels_served": active_channels.len(),
+        "verified_funded_calls_served": total_calls,
+        "channels": active_channels
+    })
+}
+
+fn public_paid_totals(store: &std::collections::HashMap<String, PaidChannelWatermark>) -> Value {
+    let served = store.values().fold(0u64, |n, row| n.saturating_add(row.calls_served));
+    json!({
+        "verified_funded_channels_served": store.len(),
+        "verified_funded_calls_served": served
+    })
+}
+
+pub fn get_paid_api_catalog_and_status(base_url: &str) -> Value {
+    // Never serialize a payment channel or claim material for public HTTP or MCP.
+    let totals = paid_store().lock().map(|store| public_paid_totals(&store)).unwrap_or(Value::Null);
+    json!({
         "ok": true,
         "pricing_model": "O(1) SHA-256 PayWords ($0.000000 per-call gas, 0% protocol fee, 1 batch settlement tx)",
         "merchant_recipient": PAID_API_MERCHANT_ADDRESS,
-        "live_telemetry": {
-            "verified_funded_channels_served": active_channels.len(),
-            "verified_funded_calls_served": total_calls,
-            "channels": active_channels
-        },
+        "live_telemetry": totals,
         "verified_mainnet_commercial_flywheel_proof": {
             "network": "base (eip155:8453)",
             "channel_id": "0x91fbe151d270ed3b4953c48a068321dfdcf1cc74704040267fdafea63be11153",
@@ -2470,6 +2484,21 @@ pub fn fetch_live_base_fair_curves(force_refresh: bool) -> Result<Value, String>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn public_catalog_contains_only_counts_even_with_funded_channels() {
+        let mut rows = std::collections::HashMap::new();
+        rows.insert("synthetic".to_string(), PaidChannelWatermark {
+            chain_slug: "sample".into(), contract: "private".into(),
+            channel_id: "channel-secret".into(), payer: "private-payer".into(),
+            token_symbol: "test".into(), unit_amount_raw: 1, max_steps: 8,
+            onchain_claimed_steps: 1, expiry_unix: 1, cached_at: std::time::Instant::now(),
+            highest_index: 4, highest_token: [7; 32], calls_served: 3,
+        });
+        assert_eq!(public_paid_totals(&rows), json!({
+            "verified_funded_channels_served": 1, "verified_funded_calls_served": 3
+        }));
+    }
 
     #[test]
     fn cost_savings_and_fair_curve_invariants_hold() {
